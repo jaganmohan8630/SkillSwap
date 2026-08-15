@@ -5,7 +5,9 @@ import axios from "axios";
 
 import { getStudentById } from "../services/userService";
 
-const socket = io("http://localhost:5000");
+const socket = io(
+    import.meta.env.VITE_API_URL
+);
 
 function Chat() {
     const { userId } = useParams();
@@ -46,7 +48,7 @@ function Chat() {
                     localStorage.getItem("token");
 
                 const response = await axios.get(
-                    `http://localhost:5000/api/messages/${userId}`,
+                    `${import.meta.env.VITE_API_URL}/api/messages/${userId}`,
                     {
                         headers: {
                             Authorization:
